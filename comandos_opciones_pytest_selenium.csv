@@ -1,0 +1,18 @@
+﻿comando pytest u opcion,descripcion del comando,ejemplo como se aplica
+pytest archivo.py::nombre_test,Ejecuta únicamente una función de prueba específica dentro de un archivo determinado.,pytest test_droplist.py::test_droplist_1
+pytest -k <expresion>,Filtra y ejecuta solo los tests cuyos nombres coincidan con la palabra clave o expresión indicada (admite operadores como 'not').,"pytest -k test_droplist_1  |  pytest -k ""not test_droplist_1"""
+pytest -v,"Modo detallado (verbose): muestra el nombre completo de cada prueba ejecutada y su estado (PASSED, FAILED, SKIPPED).",pytest -v test_droplist.py::test_droplist_1
+pytest -s,Desactiva la captura de salida estándar de pytest para mostrar en tiempo real los mensajes de print() en la terminal.,pytest -v -s test_droplist.py::test_droplist_1
+pytest -v > resultados.txt,"Redirige la salida estándar (stdout) de pytest hacia un archivo de texto, creándolo o sobrescribiendo su contenido.",pytest -v > resultados.txt
+pytest -v >> resultados.txt,Redirige la salida estándar de pytest añadiéndola al final de un archivo existente sin borrar ejecuciones previas.,pytest -v >> resultados.txt
+pytest -v > resultados.txt 2>&1,Redirige tanto la salida estándar (stdout) como los mensajes de error (stderr) hacia el mismo archivo de resultados.,pytest -v > resultados.txt 2>&1
+pytest -v | Tee-Object -FilePath resultados.txt,"En PowerShell, guarda la salida de pytest en un archivo y al mismo tiempo la muestra en pantalla.",pytest -v | Tee-Object -FilePath resultados.txt
+pytest -v *> resultados.txt  /  *>> resultados.txt,"En PowerShell, redirige todos los flujos (salida, errores y advertencias) a un archivo sobrescribiendo (*>) o acumulando (*>>).",pytest -v *>> resultados.txt
+echo === Ejecucion: %date% %time% === (CMD),Registra la fecha y hora actual del sistema en CMD antes de anexar los resultados de pytest al archivo.,echo === Ejecucion: %date% %time% === > resultados.txt && pytest -v >> resultados.txt 2>&1
+Get-Date -Format 'yyyy-MM-dd HH:mm:ss' (PowerShell),Genera una marca de fecha y hora formateada en PowerShell para encabezar los resultados en el archivo de log.,"""=== Ejecucion: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') ==="" | Out-File -FilePath resultados.txt -Encoding utf8; pytest -v *>> resultados.txt"
+Hooks pytest_sessionstart / pytest_sessionfinish (conftest.py),Imprime automáticamente la fecha y hora de inicio y fin de cada sesión de pruebas usando datetime.now() en conftest.py.,"def pytest_sessionstart(session): print(f""[Inicio]: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"")"
+pytest --html=<archivo.html> --self-contained-html,Genera un reporte visual en HTML autocontenido (con CSS embebido) usando el plugin pytest-html.,pytest -v --html=reporte.html --self-contained-html
+Reporte HTML con fecha y hora en el nombre (PowerShell),Crea un archivo de reporte HTML único incluyendo la fecha y hora de ejecución en su nombre de archivo.,"$fecha = Get-Date -Format ""yyyy-MM-dd_HH-mm-ss""; pytest -v --html=""reporte_$fecha.html"" --self-contained-html"
+Hook pytest_metadata (conftest.py),Inserta la fecha y hora de ejecución dentro de la tabla Environment/Metadata del reporte generado por pytest-html.,"@pytest.hookimpl(optionalhook=True)
+def pytest_metadata(metadata): metadata[""Fecha y hora""] = datetime.now().strftime(""%Y-%m-%d %H:%M:%S"")"
+start reporte.html / Live Preview (VS Code),Abre el reporte HTML generado en el navegador predeterminado desde la terminal o dentro de VS Code usando la extensión Live Preview.,start reporte.html  |  Clic derecho en reporte.html -> Live Preview: Show Preview
